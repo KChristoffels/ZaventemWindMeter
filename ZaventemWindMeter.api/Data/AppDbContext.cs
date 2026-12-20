@@ -18,7 +18,8 @@ namespace ZaventemWindMeter.api.Data
             // index instellen voor zoeken op datum
 
             modelBuilder.Entity<WindReading>()
-                .HasIndex(w => w.RecordedAt);
+                .HasIndex(w => w.RecordedAt)
+                .IsUnique(); // voorkom dubbele metingen
         }
     }
 }
