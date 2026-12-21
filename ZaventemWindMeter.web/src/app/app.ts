@@ -13,6 +13,7 @@ import { ChangeDetectorRef } from '@angular/core';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
+
 export class App implements OnInit{
 
   private windService = inject(Wind);
