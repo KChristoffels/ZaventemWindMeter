@@ -1,6 +1,17 @@
-@ZaventemWindMeter.api_HostAddress = http://localhost:5078
+@ZaventemWindMeter.api_HostAddress = https://localhost:7180
 
-GET {{ZaventemWindMeter.api_HostAddress}}/weatherforecast/
+### Latest wind reading
+GET {{ZaventemWindMeter.api_HostAddress}}/api/wind/latest
 Accept: application/json
 
-###
+### Seven-day history
+GET {{ZaventemWindMeter.api_HostAddress}}/api/wind/history?days=7
+Accept: application/json
+
+### One-day history
+GET {{ZaventemWindMeter.api_HostAddress}}/api/wind/history?days=1
+Accept: application/json
+
+### Maximum history range
+GET {{ZaventemWindMeter.api_HostAddress}}/api/wind/history?days=31
+Accept: application/json

@@ -44,18 +44,19 @@ public class WindSyncWorker : BackgroundService
     protected override async Task ExecuteAsync(CancellationToken stoppingToken) 
     {
         while (!stoppingToken.IsCancellationRequested)
-
-        try
         {
-            await SyncWindDataAsync(stoppingToken);
-            _logger.LogInformation("Winddata voor Zaventem succesvol gescynchroniseerd.");
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Fout tijdens het synchroniseren met Open-Meteo");
-        }
+            try
+            {
+                await SyncWindDataAsync(stoppingToken);
+                _logger.LogInformation("Winddata voor Zaventem succesvol gescynchroniseerd.");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Fout tijdens het synchroniseren met Open-Meteo");
+            }
 
-        await Task.Delay(TimeSpan.FromMinutes(15), stoppingToken);
+            await Task.Delay(TimeSpan.FromMinutes(15), stoppingToken);
+        }
     }
 
     private async Task SyncWindDataAsync(CancellationToken ct) 

@@ -1,59 +1,32 @@
-# ZaventemWindMeterWeb
+# Zaventem Wind Meter Web
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+This Angular application provides the dashboard for Zaventem Wind Meter.
 
-## Development server
+## Main functionality
 
-To start a local development server, run:
+- Loads the latest reading from `https://localhost:7180/api/wind/latest`.
+- Loads 1, 7, or 31 days of history from `/api/wind/history`.
+- Displays wind speed, gust speed, direction, and update time.
+- Converts direction degrees to Dutch compass labels.
+- Displays speed history with Chart.js.
+- Shows API connection and history-loading errors.
 
-```bash
-ng serve
+## Development
+
+```powershell
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200`.
 
-## Code scaffolding
+The application connects to the HTTPS API by default. Start the API first and ensure that CORS and local development certificates are available.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Build and test
 
-```bash
-ng generate component component-name
+```powershell
+npm run build
+npm test
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+See the repository [README](../README.md) for architecture, API endpoints, database setup, and complete local setup instructions.
